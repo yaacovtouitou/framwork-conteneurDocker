@@ -1,7 +1,7 @@
 services:
   web:
     build: .
-    container_name: flask_demo
+    container_name: node_demo
     ports:
-      - "5000:5000"
+      - "3000:3000"
     restart: unless-stopped

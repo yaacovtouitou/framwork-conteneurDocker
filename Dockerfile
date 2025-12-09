@@ -1,11 +1,18 @@
-FROM python:3.11-slim
+# 1. Image Node officielle
+FROM node:20-slim
 
+# 2. Répertoire de travail
 WORKDIR /app
 
-COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+# 3. Copier package.json et installer dépendances
+COPY package.json .
+RUN npm install --omit=dev
 
+# 4. Copier le reste
 COPY . .
 
-EXPOSE 5000
-CMD ["python", "app.py"]
+# 5. Exposer le port
+EXPOSE 3000
+
+# 6. Commande de démarrage
+CMD ["npm", "start"]
